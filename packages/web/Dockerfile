@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # --- build stage: compile the app-monorepo web target ---
-FROM node:22.14.0-alpine AS builder
+FROM docker.io/library/node:22.14.0-alpine AS builder
 
 RUN apk add --update --no-cache python3 make g++ git bash
 
@@ -14,7 +14,7 @@ RUN node .yarn/releases/yarn-3.2.1.cjs install
 RUN node .yarn/releases/yarn-3.2.1.cjs build:web
 
 # --- final stage: serve the built dist/ with nginx ---
-FROM nginx:alpine
+FROM docker.io/library/nginx:alpine
 
 # Overridable at build time (--build-arg DEFAULT_SYNC_SERVER=...) and at
 # container runtime (env var on the Deployment) without rebuilding the image;
